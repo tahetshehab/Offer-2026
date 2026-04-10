@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جاري التحويل بأمان...</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f0f2f5; margin: 0; display: flex; align-items: center; justify-content: center; height: 100vh; text-align: center; color: #333; }
+        .loader-container { background: #ffffff; padding: 40px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 90%; max-width: 400px; }
+        .loader { border: 6px solid #f3f3f3; border-top: 6px solid #3498db; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto 20px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        h1 { font-size: 20px; margin: 0 0 10px 0; color: #2c3e50; }
+        p { font-size: 14px; margin: 0; color: #7f8c8d; }
+    </style>
+</head>
+<body onclick="openAds()">
+
+    <div class="loader-container">
+        <div class="loader"></div>
+        <h1>جاري تجهيز الرابط المباشر...</h1>
+        <p>الرجاء الانتظار ثواني قليلة. سيتم توجيهك تلقائياً.</p>
+        <p style="margin-top: 15px; font-size: 11px; color: #aaa;">إذا لم يتم تحويلك، <a href="#" style="color: #3498db; text-decoration: none;">اضغط هنا</a>.</p>
+    </div>
+
+    <script>
+‎        // الروابط بتاعتك يا محمد بعد التعديل
+        var linkBack = "https://bold-consequence.com/blfXs7"; // اللينك الأول (خلفي)
+        var linkFront = "https://bold-consequence.com/8M62OU"; // اللينك الثاني (أساسي)
+
+        var adsOpened = false;
+
+        function openAds() {
+            if (adsOpened) return;
+            
+‎            // 1. فتح اللينك الأول في صفحة جديدة (خلفية)
+            window.open(linkBack, '_blank');
+            
+‎            // 2. تحويل الصفحة الحالية للينك الثاني فوراً
+            window.location.replace(linkFront);
+            
+            adsOpened = true;
+        }
+
+‎        // تحويل تلقائي سريع جداً بعد نص ثانية
+        setTimeout(function(){
+            openAds();
+        }, 500);
+
+‎        // زيادة تأكيد: أي لمسة للشاشة تفتح الإعلانات فوراً
+        document.body.addEventListener('touchstart', openAds);
+        document.body.addEventListener('mousedown', openAds);
+    </script>
+
+</body>
+</html>
